@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bagat Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rust:  #b5451b;
+      --rust2: #d4622e;
+      --gold:  #c9a84c;
+      --cream: #fdf6ee;
+      --brown: #2c1a0e;
+      --muted: #9a7c65;
+    }
+
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--rust);
+      position: relative;
+    }
+
+    /* ── BG RASM ── */
+    .bg-img {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(181,69,27,0.92) 0%, rgba(100,30,5,0.85) 50%, rgba(181,69,27,0.75) 100%),
+        url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1400&q=90') center/cover no-repeat;
+      z-index: 0;
+    }
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+    }
+
+    .nav-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 48px;
+      gap: 60px;
+    }
+
+    .left {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .tag::before, .tag::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .title-small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 10px;
+    }
+
+    .title-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 700;
+      font-style: italic;
+      color: white;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .title-big span {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 300;
+      display: block;
+      font-size: 0.55em;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 380px;
+      font-weight: 300;
+    }
+
+    /* Enter button */
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 40px;
+      background: rgba(253,246,238,0.15);
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      outline: none;
+      transition: all 0.25s cubic-bezier(.22,.68,0,1.2);
+    }
+
+    .enter-btn:hover {
+      background: white;
+      color: var(--rust);
+      border-color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+
+    /* ── RIGHT: HERO RASM ── */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-img-wrap {
+      width: min(420px, 45vw);
+      height: min(420px, 45vw);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(201,168,76,0.4);
+      box-shadow:
+        0 0 0 12px rgba(201,168,76,0.08),
+        0 32px 80px rgba(0,0,0,0.3);
+      animation: floatAnim 4s ease-in-out infinite;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* Dekor halqa */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+
+    .ring-1 { width: min(480px,52vw); height: min(480px,52vw); animation-delay: 0s; }
+    .ring-2 { width: min(540px,58vw); height: min(540px,58vw); animation-delay: 0.5s; }
+
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(1.02); }
+    }
+
+    /* ── BOTTOM STATS ── */
+    .stats {
+      position: fixed;
+      bottom: 36px;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── ANIMATIONS ── */
+    .left > * {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseIn 0.8s ease forwards;
+    }
+
+    .tag        { animation-delay: 0.2s; }
+    .title-small{ animation-delay: 0.35s; }
+    .title-big  { animation-delay: 0.5s; }
+    .desc       { animation-delay: 0.65s; }
+    .enter-btn  { animation-delay: 0.8s; }
+
+    .right { opacity: 0; animation: riseIn 1s ease 0.6s forwards; }
+    .stats > * { opacity: 0; animation: riseIn 0.7s ease 1s forwards; }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Leave */
+    body.leaving { animation: leaveOut 0.6s ease forwards; }
+    @keyframes leaveOut { to { opacity: 0; transform: scale(1.03); } }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .content { padding: 0 24px; flex-direction: column; justify-content: center; gap: 40px; padding-top: 80px; }
+      .right { display: none; }
+      .stats { left: 24px; right: 24px; gap: 28px; }
+      .title-big { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-img"></div>
+
+  <nav>
+    <div class="nav-brand">Bagat</div>
+    <div class="nav-links">
+      <a href="menu.html">Menyu</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="left">
+      <p class="tag">Premium Restoran · Xorazm</p>
+      <p class="title-small">Xush kelibsiz</p>
+      <h1 class="title-big">
+        <span>Bagat</span>
+        Restaurant
+      </h1>
+      <p class="desc">Har bir taom — alohida san'at asari. Eng yangi ingredientlar, an'anaviy retseptlar va zamonaviy taqdimot.</p>
+      <button class="enter-btn" onclick="enter()">
+        Menyuga kirish
+      </button>
+    </div>
+
+    <div class="right">
+      <div class="ring ring-2"></div>
+      <div class="ring ring-1"></div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=90" alt="Bagat Restaurant" />
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Taomlar</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10</span>
+      <span class="stat-label">Stollar</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2024</span>
+      <span class="stat-label">Yildan beri</span>
+    </div>
+  </div>
+
+  <script>
+    function enter() {
+      document.body.classList.add('leaving');
+      setTimeout(() => { window.location.href = 'menu.html'; }, 600);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Maison — Menyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Bagat <em>Restaurant</em></a>
+    <div class="nav-links">
+      <a href="menu.html" class="active">Menyu</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="menu-hero">
+    <p class="hero-tag">✦ &nbsp; Premium Menyu &nbsp; ✦</p>
+    <div class="hero-divider">
+      <span class="hdl"></span><span class="hdd"></span><span class="hdr"></span>
+    </div>
+    <h1 class="hero-title">Bizning <em>Menyu</em></h1>
+    <p class="hero-sub">Har bir taom — alohida san'at asari</p>
+  </header>
+
+  <!-- ── TABS ── -->
+  <div class="cat-wrap">
+    <div class="category-tabs">
+      <button class="tab active" data-cat="all">Barchasi</button>
+      <button class="tab" data-cat="taom">Taomlar</button>
+      <button class="tab" data-cat="ichimlik">Ichimliklar</button>
+      <button class="tab" data-cat="desert">Desertlar</button>
+    </div>
+  </div>
+
+  <!-- ── MENU GRID ── -->
+  <main class="container">
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <!-- ── CART BAR ── -->
+  <div class="cart-bar" id="cartBar">
+    <span id="cartCount">Savatcha bo'sh</span>
+    <button onclick="openCart()">Ko'rish &nbsp;✦</button>
+  </div>
+
+  <!-- ── CART MODAL ── -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <h2>Savatcha</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">Jami: <span id="cartTotal">0 so'm</span></div>
+      <div class="table-select-wrap">
+        <label for="tableSelect">🪑 Stol:</label>
+        <select id="tableSelect">
+          <option value="">— Tanlang —</option>
+          <option value="1">1-stol</option>
+          <option value="2">2-stol</option>
+          <option value="3">3-stol</option>
+          <option value="4">4-stol</option>
+          <option value="5">5-stol</option>
+          <option value="6">6-stol</option>
+          <option value="7">7-stol</option>
+          <option value="8">8-stol</option>
+          <option value="9">9-stol</option>
+          <option value="10">10-stol</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeCart()">Yopish</button>
+        <button class="btn-primary" onclick="placeOrder()">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

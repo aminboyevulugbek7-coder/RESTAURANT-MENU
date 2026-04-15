@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Parol ekrani -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo">Bagat <em>Restaurant</em></div>
+      <h2>Admin Panel</h2>
+      <input type="password" id="pinInput" placeholder="Parol" maxlength="20"
+        onkeydown="if(event.key==='Enter') checkPin()" />
+      <button class="btn-login" onclick="checkPin()">Kirish →</button>
+      <p id="pinError" class="pin-error"></p>
+      <a href="menu.html" class="back-link">← Bosh menuga qaytish</a>
+    </div>
+  </div>
+
+  <!-- Admin kontent -->
+  <div id="adminContent" style="display:none">
+    <nav class="navbar">
+      <a href="menu.html" class="nav-logo">Bagat <em>Restaurant</em></a>
+      <div class="nav-links">
+        <a href="menu.html">Menyu</a>
+        <button class="btn-logout" onclick="logout()">Chiqish</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="admin-tabs">
+        <button class="tab active" onclick="showTab('orders-tab', this)">Buyurtmalar</button>
+        <button class="tab" onclick="showTab('menu-tab', this)">Menyu boshqaruv</button>
+      </div>
+
+      <!-- Buyurtmalar -->
+      <div id="orders-tab" class="admin-section">
+        <h2>Barcha Buyurtmalar</h2>
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <!-- Menyu boshqaruv -->
+      <div id="menu-tab" class="admin-section" style="display:none">
+        <h2>Menyu Boshqaruv</h2>
+        <form id="menuForm" class="menu-form">
+          <input type="hidden" id="editId" />
+          <input type="text" id="itemName" placeholder="Taom nomi" required />
+          <input type="number" id="itemPrice" placeholder="Narxi (so'm)" required />
+          <select id="itemCategory">
+            <option value="taom">Taom</option>
+            <option value="ichimlik">Ichimlik</option>
+            <option value="desert">Desert</option>
+          </select>
+          <input type="text" id="itemEmoji" placeholder="Emoji (masalan 🍕)" />
+          <input type="text" id="itemImage" placeholder="Rasm URL (https://...)" />
+          <button type="submit" class="btn-primary">Saqlash</button>
+          <button type="button" class="btn-secondary" onclick="resetForm()">Bekor qilish</button>
+        </form>
+        <div class="menu-grid" id="adminMenuGrid"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
